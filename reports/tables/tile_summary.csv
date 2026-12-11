@@ -1,0 +1,4 @@
+split,year,tiles,valid_pct,vegetation_pct,built-up_pct,water_pct,barren_pct
+train,2020,175,83.57,38.78,55.17,5.76,0.29
+train,2021,175,99.97,38.04,54.72,6.77,0.47
+val,2021,42,99.97,40.15,52.23,7.02,0.61
