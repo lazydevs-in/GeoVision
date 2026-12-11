@@ -30,11 +30,12 @@ def ndvi_colormap() -> dict[int, tuple[int, int, int, int]]:
     return cmap
 
 
-def run(year: int, root: Path = ROOT, aoi_path: Path = AOI_PATH) -> dict:
-    cfg = load_config()
+def write_ndvi(
+    year: int, cfg: dict, root: Path = ROOT, aoi_path: Path = AOI_PATH
+) -> tuple[np.ndarray, dict]:
+    """S2 median → AOI-masked NDVI GeoTIFF. Returns (ndvi array, raster profile)."""
     src_path = root / "data" / "raw" / "s2" / f"s2_median_{year}.tif"
     out_tif = root / "data" / "processed" / "ndvi" / f"ndvi_{year}.tif"
-    out_png = root / "reports" / "figures" / "week1_ndvi.png"
     if not src_path.exists():
         raise FileNotFoundError(f"{src_path} missing — download the GEE export from Drive first")
 
@@ -58,6 +59,14 @@ def run(year: int, root: Path = ROOT, aoi_path: Path = AOI_PATH) -> dict:
     profile.update(count=1, dtype="float32", nodata=np.nan, compress="deflate")
     with rasterio.open(out_tif, "w", **profile) as dst:
         dst.write(arr, 1)
+    print(f"wrote {out_tif}")
+    return arr, profile
+
+
+def run(year: int, root: Path = ROOT, aoi_path: Path = AOI_PATH) -> dict:
+    cfg = load_config()
+    out_png = root / "reports" / "figures" / "week1_ndvi.png"
+    arr, _ = write_ndvi(year, cfg, root, aoi_path)
 
     img = np.full(arr.shape, 255, dtype=np.uint8)
     valid = ~np.isnan(arr)
@@ -82,7 +91,7 @@ def run(year: int, root: Path = ROOT, aoi_path: Path = AOI_PATH) -> dict:
     }
     for k, v in stats.items():
         print(f"{k}: {v}")
-    print(f"wrote {out_tif}\nwrote {out_png}")
+    print(f"wrote {out_png}")
     return stats
 
 

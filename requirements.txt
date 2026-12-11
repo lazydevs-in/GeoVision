@@ -13,6 +13,7 @@ rasterio
 geopandas
 scikit-learn
 pyyaml
+matplotlib
 
 # Segmentation + forecast DL (train on Colab/Kaggle GPU; CPU ok for small local tests)
 torch
