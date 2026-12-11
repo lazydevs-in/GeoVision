@@ -387,7 +387,7 @@ wards_source_url: "https://raw.githubusercontent.com/datameet/Municipal_Spatial_
 3. Spatial train/val split (~80/20); write `manifest.csv`.
 
 **Acceptance tests**
-- [ ] Masks only contain {0,1,2,3}.
+- [ ] Masks only contain {0,1,2,3} plus 255 = ignore_index (image nodata; 2020 pixels that conflict with 2021 WorldCover).
 - [ ] ≥200 train + ≥40 val tiles; paths in manifest resolve.
 - [ ] Side-by-side RGB vs mask screenshots for 3 sites.
 
