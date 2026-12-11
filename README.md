@@ -20,6 +20,17 @@ python -m src.gee.normalize_wards
 
 Writes `ward_id` on `data/raw/boundaries/wards.geojson` and dissolves `aoi.geojson`.
 
+## Phase 1 — first mosaic + NDVI
+
+```powershell
+earthengine authenticate
+python -m src.gee.export_s2_one_year --year 2023   # or src.gee.export_s2_yearly for 2018–2024
+# wait for https://code.earthengine.google.com/tasks, download Drive/green_cover_fyp/s2_median_2023.tif → data/raw/s2/
+python -m src.indices.week1_ndvi --year 2023
+```
+
+Writes `data/processed/ndvi/ndvi_2023.tif` and `reports/figures/week1_ndvi.png`. Colab path: `notebooks/01_week1_ndvi.ipynb`.
+
 ## Docs
 
 - Build plan: `docs/agent-build-plan.md`
