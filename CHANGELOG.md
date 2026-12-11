@@ -10,6 +10,7 @@ Single progress log for GeoVision. Written by agents on both devices. Rules live
 ## [Unreleased]
 
 ### 2026-12-11
+- [Debayan] NOTE (Phase 1) Human ran 2023 export + `week1_ndvi`: S2 6 bands (B2,B3,B4,B8,B11,B12) float32 EPSG:4326, 2450×2005 px; NDVI min −0.337, max 0.843, mean 0.294; valid_px 2,026,126; green_fraction 0.334 @ 0.35; figure `reports/figures/week1_ndvi.png` reviewed — acceptance met except optional true-colour QGIS check — Human next: commit figure + changelog, then start Phase 2 exports
 - [Debayan] DONE (Phase 1) Agent steps done — agent-verified: NDVI formula unit tests + synthetic week1 script test (7 passed incl. Phase 0 test, in a temp venv), ruff clean; Human: S2 export opens with 6 bands covering AOI, NDVI min/max sane on real data, figure saved — Human next: `python -m src.gee.export_s2_one_year --year 2023`, download TIFF to `data/raw/s2/`, then `python -m src.indices.week1_ndvi --year 2023`
 - [Debayan] NOTE (Phase 1) Local `.venv` is broken: only part of `requirements.txt` installed (no rasterio) and imports fail with `OSError: [Errno 11] Resource deadlock avoided` (likely iCloud Desktop sync, unconfirmed) — Human next: move repo off iCloud Desktop or disable Desktop sync, then rebuild `.venv`
 - [Debayan] NOTE (Phase 1) Export uses config bbox as region (not AOI polygon); NDVI masks outside wards via `aoi.geojson`. Cloud mask uses S2 `SCL` 3/8/9/10 + `CLOUDY_PIXEL_PERCENTAGE` < `cloud_pct_max`; figure written with rasterio PNG (no matplotlib dep) — Human next: nothing
